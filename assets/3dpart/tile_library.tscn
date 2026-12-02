@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bw7rg06jgbs2m"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_21vtg"]
+albedo_color = Color(0.67754686, 0.67754686, 0.67754686, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pivd8"]
+size = Vector3(1.2, 1.2, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pivd8"]
+size = Vector3(1.2, 1.2, 1.2)
+
+[node name="TileLibrary" type="Node3D" unique_id=1659780013]
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=1677320121]
+material_override = SubResource("StandardMaterial3D_21vtg")
+mesh = SubResource("BoxMesh_pivd8")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor" unique_id=763995943]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D" unique_id=78298471]
+shape = SubResource("BoxShape3D_pivd8")
+
+[node name="Wall" type="MeshInstance3D" parent="." unique_id=1527879073]
+material_override = SubResource("StandardMaterial3D_21vtg")
+mesh = SubResource("BoxMesh_pivd8")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Wall" unique_id=1241522304]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall/StaticBody3D" unique_id=1239038258]
+shape = SubResource("BoxShape3D_pivd8")

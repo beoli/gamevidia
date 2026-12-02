@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://mueahstj1y6"]
+
+[ext_resource type="Script" uid="uid://d18pmmpwpmxka" path="res://scripts/shared/player.gd" id="1_jed4h"]
+[ext_resource type="Texture2D" uid="uid://cyxbdtl2fxsme" path="res://assets/spritegood.png" id="2_jed4h"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oyhfb"]
+size = Vector3(1.2, 1.6, 0.6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4vv1p"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pivd8"]
+height = 0.02
+
+[node name="Player" type="CharacterBody3D" unique_id=2011253065]
+script = ExtResource("1_jed4h")
+
+[node name="PlayerCollision" type="CollisionShape3D" parent="." unique_id=538851925]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("BoxShape3D_oyhfb")
+
+[node name="Visual" type="Node3D" parent="." unique_id=464725692]
+
+[node name="CharacterSprite" type="Sprite3D" parent="Visual" unique_id=1879163581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+pixel_size = 0.005
+billboard = 1
+texture = ExtResource("2_jed4h")
+
+[node name="Shadow" type="MeshInstance3D" parent="." unique_id=57966691]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+material_override = SubResource("StandardMaterial3D_4vv1p")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_pivd8")
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=12134258]
+target_position = Vector3(0, 0.5, 0)
