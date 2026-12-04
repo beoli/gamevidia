@@ -17,6 +17,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, 0.6)
 
 [node name="box" parent="." unique_id=1524499422 instance=ExtResource("2_hl32h")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+visible = false
 
 [node name="GridMap" type="GridMap" parent="." unique_id=1542524330]
 mesh_library = ExtResource("3_6ea6j")

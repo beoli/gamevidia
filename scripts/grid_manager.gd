@@ -1,6 +1,6 @@
 extends Node
 
-const TILE_SIZE := 32
+const TILE_SIZE := 2
 var grid_size := Vector2i(20, 8)
 var occupied: Dictionary[Vector2i, Variant] = {}  # Vector2i -> actor
 

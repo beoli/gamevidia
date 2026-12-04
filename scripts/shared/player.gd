@@ -10,7 +10,7 @@ func _ready() -> void:
 	cell = START_CELL
 	GridManager.register(self, cell)
 	var positionXY := GridManager.cell_to_world(cell)
-	position = Vector3(positionXY.x, positionXY.y, position.z)
+	position = Vector3(positionXY.x, position.y, positionXY.y)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if is_moving:
@@ -28,4 +28,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	get_viewport().set_input_as_handled()
 	if GridManager.try_move(self, dir):
-		return # animate move
+		_animate_to_cell()
+
+func _animate_to_cell() -> void:
+	is_moving = true
+	var tween := create_tween()
+	tween.tween_property(self, "position", Vector3(GridManager.cell_to_world(cell).x, position.y, GridManager.cell_to_world(cell).y), MOVE_TIME)
+	tween.finished.connect(func(): is_moving = false)
