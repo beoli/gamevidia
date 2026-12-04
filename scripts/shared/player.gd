@@ -1,55 +1,31 @@
 extends CharacterBody3D
 
-const TILE_SIZE = 2.0 # Match your GridMap Cell Size
-const MOVE_TIME = 0.3 # Seconds per tile step
-const GRAVITY = 20.0
-const JUMP_SPEED = 8.0
+const MOVE_TIME := 0.12
+const START_CELL := Vector2i(2, 2)
 
-@onready var ray: RayCast3D = $RayCast3D
+var cell := Vector2i.ZERO
+var is_moving := false
 
-var is_moving = false
+func _ready() -> void:
+	cell = START_CELL
+	GridManager.register(self, cell)
+	var positionXY := GridManager.cell_to_world(cell)
+	position = Vector3(positionXY.x, positionXY.y, position.z)
 
-func _physics_process(delta):
-	# Gravity & Jump (works while grid-snapping)
-	if not is_on_floor():
-		velocity.y -= GRAVITY * delta
-	elif Input.is_key_pressed(KEY_SPACE):
-		velocity.y = JUMP_SPEED
-	else:
-		velocity.y = 0
-
-	move_and_slide()
-
+func _unhandled_input(event: InputEvent) -> void:
 	if is_moving:
 		return
-
-	# Read single-axis WASD input (prevents diagonal off-grid movement)
-	var input_dir = Vector3.ZERO
-	if Input.is_key_pressed(KEY_W):
-		input_dir = Vector3.FORWARD
-	elif Input.is_key_pressed(KEY_S):
-		input_dir = Vector3.BACK
-	elif Input.is_key_pressed(KEY_A):
-		input_dir = Vector3.LEFT
-	elif Input.is_key_pressed(KEY_D):
-		input_dir = Vector3.RIGHT
-
-	if input_dir != Vector3.ZERO:
-		try_move(input_dir)
-
-func try_move(dir: Vector3):
-	# Check for walls one tile ahead
-	ray.target_position = dir * TILE_SIZE
-	ray.force_raycast_update()
-	if ray.is_colliding():
+	var dir := Vector2i.ZERO
+	if event.is_action_pressed("move_right"):
+		dir = Vector2i.RIGHT
+	elif event.is_action_pressed("move_left"):
+		dir = Vector2i.LEFT
+	elif event.is_action_pressed("move_down"):
+		dir = Vector2i.DOWN
+	elif event.is_action_pressed("move_up"):
+		dir = Vector2i.UP
+	else:
 		return
-
-	is_moving = true
-	var target_x = global_position.x + dir.x * TILE_SIZE
-	var target_z = global_position.z + dir.z * TILE_SIZE
-
-	var tween = create_tween()
-	tween.tween_property(self, "global_position:x", target_x, MOVE_TIME).set_trans(Tween.TRANS_SINE)
-	tween.parallel().tween_property(self, "global_position:z", target_z, MOVE_TIME).set_trans(Tween.TRANS_SINE)
-	await tween.finished
-	is_moving = false
+	get_viewport().set_input_as_handled()
+	if GridManager.try_move(self, dir):
+		return # animate move
