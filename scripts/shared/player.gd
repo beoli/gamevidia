@@ -6,6 +6,8 @@ const START_CELL := Vector2i(2, 2)
 var cell := Vector2i.ZERO
 var is_moving := false
 
+var facing : Vector2i
+
 func _ready() -> void:
 	cell = START_CELL
 	GridManager.register(self, cell)
