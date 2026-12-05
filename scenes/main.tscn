@@ -2,6 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://dh20dmf6usism" path="res://scenes/3dpart/world_3d.tscn" id="1_o5qli"]
 [ext_resource type="PackedScene" uid="uid://cpqcpecqoiu8" path="res://scenes/shared/wall.tscn" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://mueahstj1y6" path="res://scenes/shared/player.tscn" id="2_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://dhghwgsdtkn5n" path="res://scenes/shared/box.tscn" id="3_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://fjk7y4mur3xo" path="res://scenes/shared/block_wall.tscn" id="4_tbgi4"]
 
 [node name="main" type="Node" unique_id=2124928218]
 
@@ -9,9 +12,11 @@
 
 [node name="World3D" parent="world" unique_id=2042548249 instance=ExtResource("1_o5qli")]
 tile_size = 1.2
-grid_size = null
-wall_height = null
-wall_thickness = null
+actor_scenes = Dictionary[int, PackedScene]({
+1: ExtResource("2_jyhfs"),
+2: ExtResource("3_tbgi4"),
+3: ExtResource("4_tbgi4")
+})
 wall_scene = ExtResource("2_0wfyh")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1879021042]

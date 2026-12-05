@@ -1,0 +1,2 @@
+extends GridActor
+class_name BlockWall

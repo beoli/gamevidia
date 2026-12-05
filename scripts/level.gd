@@ -3,16 +3,20 @@ extends Node3D
 @export var tile_size := 1.0
 @export var grid_size := Vector2i(8, 8)
 
-@export var player_scene: PackedScene
-@export var box_scene: PackedScene
+@export var actor_scenes: Dictionary[GridActor.ActorTypes, PackedScene] = {}
+
 @export var wall_scene: PackedScene
 
 @onready var actors_root: Node3D = $Actors
 
-const PLAYER_START := Vector2i(1, 1)
-const PUSH_BLOCKS := [Vector2i(3, 3), Vector2i(4, 3), Vector2i(6, 7)]
+const STARTING_ACTORS := [
+	[GridActor.ActorTypes.PLAYER, Vector2i(1, 1)],
+	[GridActor.ActorTypes.BOX, Vector2i(3, 3)],
+	[GridActor.ActorTypes.BOX, Vector2i(4, 3)],
+	[GridActor.ActorTypes.BOX, Vector2i(6, 6)],
+	[GridActor.ActorTypes.WALL, Vector2i(1,2)]
+]
 
-# Each entry is [cell, direction]. The edge is resolved by GridManager.edge_key.
 const WALLS := [
 	[Vector2i(2, 1), Vector2i.RIGHT],
 	[Vector2i(2, 1), Vector2i.DOWN],
@@ -49,13 +53,19 @@ func _build_walls() -> void:
 		wall.setup(key, view)
 
 func _spawn_actors() -> void:
-	player = player_scene.instantiate() as GridActor
-	actors_root.add_child(player)
-	GridManager.place_actor(player, PLAYER_START)
-	view.tween_actor_snap(player)
+	for entry in STARTING_ACTORS:
+		var actor := _spawn_actor(entry[0], entry[1])
+		if entry[0] == GridActor.ActorTypes.PLAYER:
+			player = actor
 
-	for cell in PUSH_BLOCKS:
-		var block := box_scene.instantiate() as GridActor
-		actors_root.add_child(block)
-		GridManager.place_actor(block, cell)
-		view.tween_actor_snap(block)
+func _spawn_actor(type: GridActor.ActorTypes, cell: Vector2i) -> GridActor:
+	assert(actor_scenes.has(type), "No scene assigned for actor type %s" % type)
+
+	var actor := actor_scenes[type].instantiate() as GridActor
+	actor.actor_type = type
+	actor.cell = cell
+	actors_root.add_child(actor)  # Visual is @onready, so add to the tree first
+
+	GridManager.place_actor(actor, cell)
+	view.tween_actor_snap(actor)
+	return actor
