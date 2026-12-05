@@ -46,6 +46,38 @@ func place(actor: GridActor, cell: Vector2i) -> bool:
 	actor.cell = cell
 	return true
 
+func is_lifted(box: GridActor) -> bool:
+	return occupied.get(box.cell) != box
+
+func move_pair(actor: GridActor, dir: Vector2i) -> bool:
+	var box := actor.held
+	if box == null:
+		return try_move(actor, dir)
+
+	# Lifted box: it never goes through try_move.
+	# It follows the player visually because it is reparented under the player.
+	if is_lifted(box):
+		if not try_move(actor, dir):
+			return false
+		box.cell = actor.cell
+		return true
+
+	# Dragged box (on-grid): moves as a 2x1 unit with the player.
+	if box.cell + dir == actor.cell:
+		if not try_move(actor, dir):
+			return false
+		if try_move(box, dir):
+			return true
+		try_move(actor, -dir)  
+		return false
+
+	if not try_move(box, dir):
+		return false
+	if try_move(actor, dir):
+		return true
+	try_move(box, -dir) 
+	return false
+
 func try_move(actor: GridActor, dir: Vector2i) -> bool:
 	var from: Vector2i = actor.cell
 	var to := from + dir

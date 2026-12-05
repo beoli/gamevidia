@@ -27,7 +27,7 @@ func undo() -> void:
 
 
 func pick_up(holder: GridActor, box: GridActor) -> bool:
-	if _busy or holder.held != null or _is_lifted(box):
+	if _busy or holder.held != null or GridManager.is_lifted(box):
 		return false
 	if GridManager.occupied.get(box.cell) != box:
 		return false
@@ -61,11 +61,6 @@ func drop(holder: GridActor, cell: Vector2i) -> bool:
 	view.tween_drop(tween, box, cell, .2)
 	tween.finished.connect(_end_anim)
 	return true
-
-
-# A lifted box is absent from GridManager at its cell.
-func _is_lifted(box: GridActor) -> bool:
-	return GridManager.occupied.get(box.cell) != box
 
 
 func _push_snapshot() -> void:
@@ -131,38 +126,6 @@ func _restore_snapshot(snapshot: Dictionary) -> void:
 	_intents.clear()
 
 
-func _move_pair(actor: GridActor, dir: Vector2i) -> bool:
-	var box := actor.held
-	if box == null:
-		return GridManager.try_move(actor, dir)
-
-	# Lifted box: it is off-grid and never goes through try_move.
-	# It follows the player visually because it is reparented under the player.
-	if _is_lifted(box):
-		if not GridManager.try_move(actor, dir):
-			return false
-		box.cell = actor.cell
-		return true
-
-	# Dragged box (on-grid): moves as a 2x1 unit with the player.
-	if box.cell + dir == actor.cell:
-		# Moving backward: the box enters the player's current cell, so move the player first.
-		if not GridManager.try_move(actor, dir):
-			return false
-		if GridManager.try_move(box, dir):
-			return true
-		GridManager.try_move(actor, -dir)
-		return false
-
-	# Forward or sideways: the box leads.
-	if not GridManager.try_move(box, dir):
-		return false
-	if GridManager.try_move(actor, dir):
-		return true
-	GridManager.try_move(box, -dir)
-	return false
-
-
 func _queue_resolve() -> void:
 	if not _resolve_queued:
 		_resolve_queued = true
@@ -185,7 +148,7 @@ func _resolve() -> void:
 		var actor: GridActor = intent.actor
 		var dir: Vector2i = intent.dir
 		dirs[actor] = dir
-		if _move_pair(actor, dir):
+		if GridManager.move_pair(actor, dir):
 			successes += 1
 		else:
 			bumps.append(actor)
