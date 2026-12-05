@@ -17,8 +17,15 @@ func edge_to_position(key: Vector3i) -> Vector3:
 	return center + Vector3(0.0, 0.0, half)
 
 func tween_actor(tween: Tween, actor: GridActor, time: float) -> void:
-	tween.tween_property(actor.visual, "position",
-		cell_to_position(actor.cell), time)
+	tween.tween_property(actor.visual, "position", cell_to_position(actor.cell), time)
 
 func tween_actor_snap(actor: GridActor) -> void:
 	actor.visual.position = cell_to_position(actor.cell)
+
+func tween_bump(tween: Tween, actor: GridActor, dir: Vector2i, time: float) -> void:
+	var origin = cell_to_position(actor.cell)
+	var target = cell_to_position(actor.cell + dir)
+	var nudge = origin.lerp(target, 0.25)  # move a quarter of the way, then return
+
+	tween.tween_property(actor.visual, "position", nudge, time * 0.5)
+	tween.tween_property(actor.visual, "position", origin, time * 0.5)
