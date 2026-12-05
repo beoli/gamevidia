@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 GridManager="*uid://bd7su2sv3v26y"
 TurnManager="*uid://bw0vfnon1pi5u"
+GridDebugger="*uid://d3fubknlta7sp"
 
 [display]
 

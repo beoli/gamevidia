@@ -38,8 +38,6 @@ func _ready() -> void:
 
 	_build_walls()
 	_spawn_actors()
-	TurnManager._debugger()
-	print(GridManager.occupied)
 
 func _build_walls() -> void:
 	assert(wall_scene != null, "Assign wall_scene in the Inspector")
