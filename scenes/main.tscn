@@ -1,12 +1,16 @@
 [gd_scene format=3 uid="uid://cl0q6hef4jscq"]
 
 [ext_resource type="PackedScene" uid="uid://dh20dmf6usism" path="res://scenes/3dpart/world_3d.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://dayl1acyj2y1s" path="res://scripts/turn_presenter.gd" id="1_tefeu"]
 [ext_resource type="PackedScene" uid="uid://cpqcpecqoiu8" path="res://scenes/shared/wall.tscn" id="2_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://mueahstj1y6" path="res://scenes/shared/player.tscn" id="2_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://dhghwgsdtkn5n" path="res://scenes/shared/box.tscn" id="3_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://fjk7y4mur3xo" path="res://scenes/shared/block_wall.tscn" id="4_tbgi4"]
 
 [node name="main" type="Node" unique_id=2124928218]
+
+[node name="TurnPresenter" type="Node" parent="." unique_id=1840957119]
+script = ExtResource("1_tefeu")
 
 [node name="world" type="Node" parent="." unique_id=98362978]
 

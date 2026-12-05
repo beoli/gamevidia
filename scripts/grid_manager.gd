@@ -20,7 +20,7 @@ func edge_key(cell: Vector2i, dir: Vector2i) -> Vector3i:
 		return Vector3i(cell.x, cell.y, 1)
 	if dir == Vector2i.UP:
 		return Vector3i(cell.x, cell.y - 1, 1)
-	push_error("edge_key: what the fuck were you putting as direction cro %s " % dir)
+	push_error("edge_key: direction not found %s " % dir)
 	return Vector3i(-1, -1, -1)
 
 func place_actor(actor: GridActor, cell: Vector2i) -> void:
@@ -77,6 +77,46 @@ func move_pair(actor: GridActor, dir: Vector2i) -> bool:
 		return true
 	try_move(box, -dir) 
 	return false
+
+# Returns a copy of the logical state: cells, actor positions, and carry links.
+func capture_state() -> Dictionary:
+	var actors := {}  # GridActor -> {"cell": Vector2i, "held": GridActor}
+	for cell in occupied:
+		var actor: GridActor = occupied[cell]
+		_capture_actor(actors, actor)
+		if actor.held != null:
+			_capture_actor(actors, actor.held)  # lifted boxes are not in occupied
+	return {
+		"cells": occupied.duplicate(),
+		"actors": actors,
+	}
+
+
+func _capture_actor(actors: Dictionary, actor: GridActor) -> void:
+	if actors.has(actor):
+		return
+	actors[actor] = {"cell": actor.cell, "held": actor.held}
+
+
+# Writes a captured state back into the grid and the actors.
+func restore_state(state: Dictionary) -> void:
+	occupied.clear()
+
+	# Empty every hand first, so carry() never trips its assert.
+	for actor in state["actors"]:
+		actor.release()
+
+	for actor in state["actors"]:
+		var data: Dictionary = state["actors"][actor]
+		actor.cell = data["cell"]
+		if data["held"] != null:
+			actor.carry(data["held"])
+
+	for cell in state["cells"]:
+		occupied[cell] = state["cells"][cell]
+
+	moved_log.clear()
+
 
 func try_move(actor: GridActor, dir: Vector2i) -> bool:
 	var from: Vector2i = actor.cell

@@ -34,7 +34,6 @@ func _ready() -> void:
 
 	GridManager.grid_size = grid_size
 	view.tile_size = tile_size
-	TurnManager.view = view
 
 	_build_walls()
 	_spawn_actors()
