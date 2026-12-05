@@ -14,3 +14,13 @@ var home_parent: Node = null
 
 func _ready() -> void:
 	home_parent = visual.get_parent()
+
+func carry(box: GridActor) -> void:
+	assert(box != null, "carry() needs a box")
+	assert(held == null, "'%s' is already carrying something" % name)
+	held = box
+
+func release() -> GridActor:
+	var box := held
+	held = null
+	return box

@@ -37,7 +37,7 @@ func pick_up(holder: GridActor, box: GridActor) -> bool:
 		_history.pop_back()
 		return false
 
-	holder.held = box
+	holder.carry(box)
 	_begin_anim()
 	var tween := create_tween()
 	view.tween_pickup(tween, box, holder, .2)
@@ -55,7 +55,7 @@ func drop(holder: GridActor, cell: Vector2i) -> bool:
 		_history.pop_back()
 		return false
 
-	holder.held = null
+	holder.release()  # only after the box is on the grid
 	_begin_anim()
 	var tween := create_tween()
 	view.tween_drop(tween, box, cell, .2)
@@ -96,26 +96,36 @@ func _capture_actor(snapshot: Dictionary, actor: GridActor) -> void:
 
 
 func _restore_snapshot(snapshot: Dictionary) -> void:
-	# 1. Restore logical state.
 	GridManager.occupied.clear()
+
+	# 1. Empty every hand, so carry() can't trip its assert.
+	for actor in snapshot["actors"]:
+		actor.release()
+
+	# 2. Restore cells and reapply carry state from the snapshot.
 	for actor in snapshot["actors"]:
 		var state: Dictionary = snapshot["actors"][actor]
 		actor.cell = state["cell"]
-		actor.held = state["held"]
+		var box: GridActor = state["held"]
+		if box != null:
+			actor.carry(box)
+
 	for cell in snapshot["cells"]:
 		GridManager.occupied[cell] = snapshot["cells"][cell]
 
-	# 2. Rebuild the holder map from the restored state, then sync visuals.
-	var holders := {}  # carried box -> holder
+	# 3. Visual sync stays the same for now; it moves to the presenter in a later step.
+	var holders := {}
 	for actor in snapshot["actors"]:
 		if actor.held != null:
 			holders[actor.held] = actor
-
 	for actor in snapshot["actors"]:
 		if holders.has(actor):
 			view.attach_to_holder(actor, holders[actor])
 		else:
-			view.detach_to_grid(actor)  # reparent to home_parent, then snap to cell
+			view.detach_to_grid(actor)
+	for actor in snapshot["actors"]:
+		if actor.held == null:
+			view.detach_to_grid(actor)
 
 	GridManager.moved_log.clear()
 	_intents.clear()
