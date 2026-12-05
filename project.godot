@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 GridManager="*uid://bd7su2sv3v26y"
+TurnManager="*uid://bw0vfnon1pi5u"
 
 [display]
 

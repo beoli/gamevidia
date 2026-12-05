@@ -1,9 +1,7 @@
 [gd_scene format=3 uid="uid://dhghwgsdtkn5n"]
 
+[ext_resource type="Script" uid="uid://hyxpv647mnjn" path="res://scripts/shared/box.gd" id="1_fkok2"]
 [ext_resource type="Texture2D" uid="uid://cyxbdtl2fxsme" path="res://assets/spritegood.png" id="1_k57db"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_pivd8"]
-size = Vector3(1.2, 1.6, 0.6)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g2tbl"]
 albedo_color = Color(0, 0, 0, 1)
@@ -11,19 +9,20 @@ albedo_color = Color(0, 0, 0, 1)
 [sub_resource type="CylinderMesh" id="CylinderMesh_oq5cr"]
 height = 0.02
 
-[node name="box" type="StaticBody3D" unique_id=1524499422]
+[node name="box" type="Node" unique_id=77706918]
+script = ExtResource("1_fkok2")
+pushable = true
+actor_type = 2
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1982117358]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
-shape = SubResource("BoxShape3D_pivd8")
+[node name="Visual" type="Node3D" parent="." unique_id=1539936723]
 
-[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1895949921]
+[node name="Sprite3D" type="Sprite3D" parent="Visual" unique_id=1895949921]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 pixel_size = 0.005
 billboard = 1
 texture = ExtResource("1_k57db")
 
-[node name="Shadow" type="MeshInstance3D" parent="." unique_id=1843291698]
+[node name="Shadow" type="MeshInstance3D" parent="Visual" unique_id=1843291698]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
 material_override = SubResource("StandardMaterial3D_g2tbl")
 cast_shadow = 0

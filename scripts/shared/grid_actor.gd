@@ -1,8 +1,10 @@
 class_name GridActor
 extends Node
 
-enum ActorTypes { NONE, PLAYER, BOX, WALL }
+@onready var visual: Node = get_node("Visual")
 
+@export var pushable := false
+@export var actor_type := ActorTypes.NONE
+
+enum ActorTypes { NONE, PLAYER, BOX, WALL }
 var cell: Vector2i
-var actor_type: ActorTypes # this is lowk only used for the debugger
-var pushable := false
