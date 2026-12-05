@@ -58,14 +58,12 @@ func _on_undo_applied(state: Dictionary) -> void:
 
 # Rebuilds visual parenting from a restored logical state. Snaps, no tweens.
 func _sync_views(state: Dictionary) -> void:
-	var holders := {}  # carried box -> holder
+	# Logical state is already restored, so put every actor back on the grid first.
 	for actor in state["actors"]:
-		var box: GridActor = state["actors"][actor]["held"]
-		if box != null:
-			holders[box] = actor
+		view.detach_to_grid(actor)
 
+	# Then only lifted boxes follow their holder.
 	for actor in state["actors"]:
-		if holders.has(actor):
-			view.attach_to_holder(actor, holders[actor])
-		else:
-			view.detach_to_grid(actor)
+		var box: GridActor = actor.held
+		if box != null and GridManager.is_lifted(box):
+			view.attach_to_holder(box, actor)
