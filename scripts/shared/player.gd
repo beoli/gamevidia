@@ -1,4 +1,5 @@
 extends GridActor
+class_name Player
 
 const DIRECTIONS := {
 	"move_right": Vector2i.RIGHT,
@@ -12,3 +13,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.is_action_pressed(action):
 			TurnManager.submit(self, DIRECTIONS[action])
 			return
+	
+	if event.is_action_pressed("undo"):
+		TurnManager.undo()
+		return

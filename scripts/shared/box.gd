@@ -1,2 +1,2 @@
-class_name PushBlock
 extends GridActor
+class_name PushBlock

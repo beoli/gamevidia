@@ -7,6 +7,9 @@ var _intents: Array = []
 var _busy := false
 var _resolve_queued := false
 
+var _history: Array[Dictionary] = []
+const MAX_HISTORY := 100
+
 var _preset = ["X", "#", "■"] # presets before it becomes integers (DO NOT USE INTEGERS FOR THIS ONE)
 var _debug_characters: Dictionary[GridActor.ActorTypes, String] = {} # actor -> String
 
@@ -47,27 +50,61 @@ func submit(actor: Node, dir: Vector2i) -> bool:
 		call_deferred("_resolve")
 	return true
 
+func undo() -> void:
+	if _busy or _history.is_empty():
+		return
+
+	var snapshot: Dictionary = _history.pop_back()
+	_restore_snapshot(snapshot)
+
+func _push_snapshot() -> void:
+	var snapshot := {}
+	for cell in GridManager.occupied:
+		snapshot[cell] = GridManager.occupied[cell]
+	_history.append(snapshot)
+
+	if _history.size() > MAX_HISTORY:
+		_history.pop_front()
+
+func _restore_snapshot(snapshot: Dictionary) -> void:
+	GridManager.occupied.clear()
+	for cell in snapshot:
+		var actor: GridActor = snapshot[cell]
+		GridManager.occupied[cell] = actor
+		actor.cell = cell
+		view.tween_actor_snap(actor)
+
+	GridManager.moved_log.clear()
+	_intents.clear()
+
 func _resolve() -> void:
 	_resolve_queued = false
-	if _intents.is_empty():
+	if _busy or _intents.is_empty():
 		return
-	
+
+	_push_snapshot()
 	GridManager.moved_log.clear()
-	
+
 	var bumps: Array[GridActor] = []
 	var dirs := {}
-	
+	var successes := 0
+
 	for intent in _intents:
 		var actor: GridActor = intent.actor
 		var dir: Vector2i = intent.dir
 		dirs[actor] = dir
-		
-		var moved := GridManager.try_move(intent.actor, intent.dir)
-		if not moved: #and actor.actor_type == GridActor.ActorTypes.PLAYER:
+
+		if GridManager.try_move(actor, dir):
+			successes += 1
+		else:
 			bumps.append(actor)
-	
-	
+
 	_intents.clear()
+
+	# Nothing moved, so this turn shouldn't be undoable.
+	if successes == 0:
+		_history.pop_back()
+
 	_animate_bumps(bumps, dirs)
 	_animate(GridManager.moved_log.duplicate())
 	_debugger()
@@ -87,12 +124,12 @@ func _animate_bumps(bumps: Array[GridActor], dirs: Dictionary) -> void:
 		return
 	
 	_busy = true
-	var remaining := bumps.size()
+	var remaining := [bumps.size()]
 	for actor in bumps:
 		var tween := create_tween()  # sequential by default
 		view.tween_bump(tween, actor, dirs[actor], move_time)
 		tween.finished.connect(func():
-			remaining -= 1
-			if remaining == 0:
+			remaining[0] -= 1
+			if remaining[0] == 0:
 				_busy = false
 		)
