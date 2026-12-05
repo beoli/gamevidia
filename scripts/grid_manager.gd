@@ -33,6 +33,19 @@ func get_actor_at(cell: Vector2i) -> GridActor:
 func in_bounds(cell: Vector2i) -> bool:
 	return cell.x >= 0 and cell.y >= 0 and cell.x < grid_size.x and cell.y < grid_size.y
 
+func lift(actor: GridActor) -> bool:
+	if not actor in occupied.values():
+		return false
+	occupied.erase(actor.cell)
+	return true
+
+func place(actor: GridActor, cell: Vector2i) -> bool:
+	if not in_bounds(cell) or occupied.has(cell):
+		return false
+	occupied[cell] = actor
+	actor.cell = cell
+	return true
+
 func try_move(actor: GridActor, dir: Vector2i) -> bool:
 	var from: Vector2i = actor.cell
 	var to := from + dir
@@ -42,7 +55,7 @@ func try_move(actor: GridActor, dir: Vector2i) -> bool:
 	
 	var occupant := get_actor_at(to)
 	if occupant != null:
-		if not occupant.pushable:
+		if not occupant.pushable or occupant.actor_type == actor.actor_type or actor.held:
 			return false
 		var beyond := to + dir
 		if not in_bounds(beyond) or has_wall(to, dir) or get_actor_at(beyond) != null:

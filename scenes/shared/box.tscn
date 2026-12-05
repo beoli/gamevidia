@@ -20,6 +20,7 @@ actor_type = 2
 
 [node name="Sprite3D" type="Sprite3D" parent="Visual" unique_id=1895949921]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+visible = false
 pixel_size = 0.005
 billboard = 1
 texture = ExtResource("2_fkok2")
@@ -33,5 +34,4 @@ mesh = SubResource("CylinderMesh_oq5cr")
 
 [node name="BoxMesh" type="MeshInstance3D" parent="Visual" unique_id=1544395075]
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0.6, 0)
-visible = false
 mesh = SubResource("BoxMesh_7xgd8")

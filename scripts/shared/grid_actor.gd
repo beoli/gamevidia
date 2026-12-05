@@ -1,10 +1,16 @@
 class_name GridActor
 extends Node
 
-@onready var visual: Node = get_node("Visual")
-
-@export var pushable := false
-@export var actor_type := ActorTypes.NONE
-
 enum ActorTypes { NONE, PLAYER, BOX, WALL }
-var cell: Vector2i
+
+@export var actor_type: ActorTypes = ActorTypes.NONE
+@export var pushable := false
+
+var cell := Vector2i.ZERO
+var held: GridActor = null
+
+@onready var visual: Node3D = $Visual
+var home_parent: Node = null
+
+func _ready() -> void:
+	home_parent = visual.get_parent()
