@@ -27,10 +27,11 @@ texture = ExtResource("2_fkok2")
 
 [node name="Shadow" type="MeshInstance3D" parent="Visual" unique_id=1843291698]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+visible = false
 material_override = SubResource("StandardMaterial3D_g2tbl")
 cast_shadow = 0
 mesh = SubResource("CylinderMesh_oq5cr")
 
 [node name="BoxMesh" type="MeshInstance3D" parent="Visual" unique_id=1544395075]
-transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0.6, 0)
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0.6, 0)
 mesh = SubResource("BoxMesh_7xgd8")

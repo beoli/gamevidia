@@ -1,11 +1,17 @@
 [gd_scene format=3 uid="uid://cl0q6hef4jscq"]
 
 [ext_resource type="PackedScene" uid="uid://dh20dmf6usism" path="res://scenes/3dpart/world_3d.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://cpqcpecqoiu8" path="res://scenes/shared/wall.tscn" id="2_0wfyh"]
 
 [node name="main" type="Node" unique_id=2124928218]
 
 [node name="world" type="Node" parent="." unique_id=98362978]
 
 [node name="World3D" parent="world" unique_id=2042548249 instance=ExtResource("1_o5qli")]
+tile_size = 1.2
+grid_size = null
+wall_height = null
+wall_thickness = null
+wall_scene = ExtResource("2_0wfyh")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1879021042]

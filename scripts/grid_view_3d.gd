@@ -2,16 +2,19 @@ class_name GridView3D
 extends RefCounted
 
 var tile_size := 1.2
-var offset := Vector2(-3, -3)
+var world_offset := Vector2(-4, -4)
 
 func cell_to_position(cell: Vector2i) -> Vector3:
-	return Vector3(cell.x + offset.x, 0.0, cell.y + offset.y) * tile_size
+	return Vector3(cell.x + world_offset.x + tile_size/2, 0.0, cell.y + world_offset.y + tile_size/2) * tile_size
 
 func edge_to_position(key: Vector3i) -> Vector3:
-	var base := Vector3(key.x, 0.0, key.y) * tile_size
+	var center := cell_to_position(Vector2i(key.x, key.y))
+	var half := tile_size * 0.5
 	if key.z == 0:
-		return base + Vector3(tile_size, 0.0, tile_size * 0.5)
-	return base + Vector3(tile_size * 0.5, 0.0, tile_size)
+		# Edge on the east side of the cell
+		return center + Vector3(half, 0.0, 0.0)
+	# Edge on the south side of the cell
+	return center + Vector3(0.0, 0.0, half)
 
 func tween_actor(tween: Tween, actor: GridActor, time: float) -> void:
 	tween.tween_property(actor.visual, "position",
