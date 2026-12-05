@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://1wndaa14y7l8"]
+
+[ext_resource type="Script" uid="uid://un6as008ewu4" path="res://scripts/dialogue system/dialogue_system.gd" id="1_6q2oi"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[node name="DialogueSystem" type="Node2D" unique_id=287600380]
+script = ExtResource("1_6q2oi")
+
+[node name="Panel" type="Panel" parent="." unique_id=1195674505]
+offset_left = -144.0
+offset_top = -28.0
+offset_right = 144.0
+offset_bottom = 28.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=303046813]
+offset_left = -144.0
+offset_top = -28.0
+offset_right = 144.0
+offset_bottom = 28.0
+
+[node name="SpeakerParent" type="Control" parent="HBoxContainer" unique_id=323195776]
+custom_minimum_size = Vector2(56, 0.075)
+layout_mode = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="HBoxContainer/SpeakerParent" unique_id=188016048]
+position = Vector2(28, 28)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1624449988]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RichTextLabel" type="RichTextLabel" parent="HBoxContainer/VBoxContainer" unique_id=974406060]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "remind me to change the font gng"
+scroll_active = false
+visible_characters_behavior = 1
+
+[node name="button_container" type="HBoxContainer" parent="HBoxContainer/VBoxContainer" unique_id=1731673819]
+visible = false
+layout_mode = 2
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1561255335]
+max_polyphony = 1000
