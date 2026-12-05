@@ -44,14 +44,19 @@ func try_move(actor: GridActor, dir: Vector2i) -> bool:
 	if occupant != null:
 		if not occupant.pushable:
 			return false
-		if not try_move(occupant, dir):
+		var beyond := to + dir
+		if not in_bounds(beyond) or has_wall(to, dir) or get_actor_at(beyond) != null:
 			return false
+		_relocate(occupant, beyond)
 	
-	occupied.erase(from)
-	occupied[to] = actor
-	actor.cell = to
-	_log(actor)
+	_relocate(actor, to)
 	return true
+
+func _relocate(actor: GridActor, cell: Vector2i) -> void:
+	occupied.erase(actor.cell)
+	occupied[cell] = actor
+	actor.cell = cell
+	_log(actor)
 
 func _log(actor: GridActor) -> void:
 	if not moved_log.has(actor):

@@ -23,6 +23,7 @@ texture = ExtResource("2_jed4h")
 
 [node name="Shadow" type="MeshInstance3D" parent="Visual" unique_id=57966691]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+visible = false
 material_override = SubResource("StandardMaterial3D_4vv1p")
 cast_shadow = 0
 mesh = SubResource("CylinderMesh_pivd8")
