@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dhghwgsdtkn5n"]
 
 [ext_resource type="Script" uid="uid://hyxpv647mnjn" path="res://scripts/shared/box.gd" id="1_fkok2"]
-[ext_resource type="Texture2D" uid="uid://cyxbdtl2fxsme" path="res://assets/spritegood.png" id="1_k57db"]
+[ext_resource type="Texture2D" uid="uid://bgbvtj7jjt5yx" path="res://assets/box_placeholder.png" id="2_fkok2"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g2tbl"]
 albedo_color = Color(0, 0, 0, 1)
@@ -20,7 +20,7 @@ actor_type = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 pixel_size = 0.005
 billboard = 1
-texture = ExtResource("1_k57db")
+texture = ExtResource("2_fkok2")
 
 [node name="Shadow" type="MeshInstance3D" parent="Visual" unique_id=1843291698]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)

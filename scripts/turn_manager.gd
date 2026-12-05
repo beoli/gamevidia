@@ -60,7 +60,6 @@ func _resolve() -> void:
 	_intents.clear()
 	_animate(GridManager.moved_log.duplicate())
 	_debugger()
-	print(GridManager.occupied)
 
 func _animate(results: Array) -> void:
 	if results.is_empty():

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://mueahstj1y6"]
 
 [ext_resource type="Script" uid="uid://d18pmmpwpmxka" path="res://scripts/shared/player.gd" id="1_jed4h"]
-[ext_resource type="Texture2D" uid="uid://cyxbdtl2fxsme" path="res://assets/spritegood.png" id="2_jed4h"]
+[ext_resource type="Texture2D" uid="uid://s81k3fq2bhwd" path="res://assets/player_placeholder.png" id="2_jed4h"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4vv1p"]
 albedo_color = Color(0, 0, 0, 1)

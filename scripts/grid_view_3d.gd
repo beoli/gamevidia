@@ -2,7 +2,7 @@ class_name GridView3D
 extends RefCounted
 
 var tile_size := 1.0
-var offset := Vector2(0.5, 0.5)
+var offset := Vector2(-3, -3)
 
 func cell_to_position(cell: Vector2i) -> Vector3:
 	return Vector3(cell.x + offset.x, 0.0, cell.y + offset.y) * tile_size
